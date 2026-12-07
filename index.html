@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Trader</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10141d;color:#edf2fa;font-family:Arial,sans-serif;padding:20px}
+h1{font-size:27px}
+p{color:#9ba8bb}
+.card{background:#1b2331;border:1px solid #303b4d;border-radius:15px;padding:17px;margin:15px 0}
+.price{font-size:30px;font-weight:bold}
+.green{color:#35d49a}
+.red{color:#ff6475}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#2778ed;color:white;font-size:17px;margin-top:10px}
+.small{font-size:13px;color:#9ba8bb}
+</style>
+</head>
+<body>
+<h1>📈 AI Trader</h1>
+<p>Твій помічник для аналізу ринку</p>
+
+<div class="card">
+  <p>Режим роботи</p>
+  <h2 class="green">Демо-торгівля</h2>
+  <p class="small">Реальні гроші не використовуються</p>
+</div>
+
+<div class="card">
+  <p>Навчальний баланс</p>
+  <div class="price">$500.00</div>
+  <p class="small">Віртуальні кошти</p>
+</div>
+
+<div class="card">
+  <p>Обраний актив</p>
+  <h2>Apple (AAPL)</h2>
+  <p>Статус: очікуємо аналіз</p>
+</div>
+
+<div class="card">
+  <h3>🤖 AI-аналітик</h3>
+  <p id="analysis">Натисни кнопку, щоб отримати навчальний сигнал.</p>
+  <button onclick="analyze()">Проаналізувати</button>
+</div>
+
+<div class="card">
+  <h3>📊 Мої угоди</h3>
+  <p id="trades">Поки що угод немає.</p>
+</div>
+
+<p class="small">AI Trader · Навчальна версія · Без реальних угод</p>
+
+<script>
+function analyze(){
+ document.getElementById("analysis").innerText =
+ "Підключення до ринкових даних ще не налаштоване. Навчальний сигнал не сформовано.";
+}
+</script>
+</body>
+</html>
