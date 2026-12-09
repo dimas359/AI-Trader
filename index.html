@@ -53,9 +53,33 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#2778ed;co
 <p class="small">AI Trader · Навчальна версія · Без реальних угод</p>
 
 <script>
-function analyze(){
- document.getElementById("analysis").innerText =
- "Підключення до ринкових даних ще не налаштоване. Навчальний сигнал не сформовано.";
+async function analyze() {
+  const result = document.getElementById("analysis");
+
+  result.innerText = "Отримую котирування AAPL...";
+
+  try {
+    const response = await fetch(
+      "https://ai-trader.lucsijdimas598.workers.dev/quote"
+    );
+
+    if (!response.ok) {
+      throw new Error("Помилка сервера: " + response.status);
+    }
+
+    const data = await response.json();
+
+    result.innerText =
+      "Актив: " + data.symbol +
+      "\nПоточна ціна: $" + data.currentPrice +
+      "\nМаксимум: $" + data.high +
+      "\nМінімум: $" + data.low +
+      "\nВідкриття: $" + data.open +
+      "\nПопереднє закриття: $" + data.previousClose +
+      "\nРежим: DEMO";
+  } catch (error) {
+    result.innerText = "Помилка отримання даних: " + error.message;
+  }
 }
 </script>
 </body>
