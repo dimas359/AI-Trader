@@ -85,7 +85,7 @@ async function analyze() {
   // Віртуальний баланс AI Trader
 let balance = Number(localStorage.getItem("aiTraderBalance"));
 
-if (!Number.isFinite(balance) || balance < 0) {
+if (!Number.isFinite(balance) || balance <= 0) {
   balance = 500;
 }
 
