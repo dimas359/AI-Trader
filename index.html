@@ -71,8 +71,9 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#2778ed;co
   <p id="tradeStatus">Очікування угоди</p>
 </div>
 <div class="card">
+  
   <h3>📊 Мої угоди</h3>
-  <p id="trades">Поки що угод немає.</p>
+  <div id="trades">Поки що угод немає.</div>
 </div>
 
 <p class="small">AI Trader · Навчальна версія · Без реальних угод</p>
@@ -130,6 +131,7 @@ function openTrade(type) {
   );
 
   const status = document.getElementById("tradeStatus");
+  const trades = document.getElementById("trades");
 
   if (!Number.isFinite(amount) || amount <= 0) {
     status.innerText = "Введи правильну суму угоди.";
@@ -161,15 +163,43 @@ function openTrade(type) {
   }
 
   localStorage.setItem("aiTraderPosition", position);
-
   updateBalance();
 
+  const action = type === "BUY" ? "Купівля" : "Продаж";
+  const time = new Date().toLocaleString("uk-UA");
+
+  const history = JSON.parse(
+    localStorage.getItem("aiTraderHistory") || "[]"
+  );
+
+  history.unshift({
+    action: action,
+    amount: amount.toFixed(2),
+    time: time
+  });
+
+  localStorage.setItem(
+    "aiTraderHistory",
+    JSON.stringify(history)
+  );
+
+  trades.innerHTML = history.map(item =>
+    <p>${item.time} — ${item.action}: $${item.amount}</p>
+  ).join("");
+
   status.innerText =
-    (type === "BUY" ? "Купівля" : "Продаж") +
-    " на $" + amount.toFixed(2) +
+    action + " на $" + amount.toFixed(2) +
     " виконано в DEMO.";
 }
-updateBalance(); 
+updateBalance();
+  const savedHistory = JSON.parse(
+  localStorage.getItem("aiTraderHistory") || "[]"
+);
+
+document.getElementById("trades").innerHTML =
+  savedHistory.map(item =>
+    <p>${item.time} — ${item.action}: $${item.amount}</p>
+  ).join("");
 </script>
 </body>
 </html>
