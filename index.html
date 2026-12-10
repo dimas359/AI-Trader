@@ -53,7 +53,10 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#2778ed;co
   <p>Режим: DEMO</p>
 
   <p>Актив: BTCUSDT</p>
-
+<p>BTC у портфелі: <span id="btcAmount">0</span></p>
+<p>Середня ціна купівлі: $<span id="averagePrice">0.00</span></p>
+<p>Вартість BTC: $<span id="btcValue">0.00</span></p>
+<p>Прибуток / збиток: $<span id="profitLoss">0.00</span></p>
   <label for="tradeAmount">Сума угоди ($):</label>
   <input
     id="tradeAmount"
@@ -125,7 +128,7 @@ function updateBalance() {
 
   localStorage.setItem("aiTraderBalance", balance);
 }
-function openTrade(type) {
+async function openTrade(type) {
   const amount = Number(
     document.getElementById("tradeAmount").value
   );
@@ -138,58 +141,113 @@ function openTrade(type) {
     return;
   }
 
-  let position = Number(
-    localStorage.getItem("aiTraderPosition") || 0
-  );
+  status.innerText = "Отримую актуальну ціну BTC...";
 
-  if (type === "BUY") {
-    if (amount > balance) {
-      status.innerText = "Недостатньо коштів на балансі.";
-      return;
+  try {
+    const response = await fetch(
+      "https://ai-trader-api.lucsijdimas598.workers.dev/candles?symbol=BTCUSDT&interval=15m&limit=250"
+    );
+
+    if (!response.ok) {
+      throw new Error("Помилка сервера: " + response.status);
     }
 
-    balance -= amount;
-    position += amount;
-  }
+    const data = await response.json();
 
-  if (type === "SELL") {
-    if (amount > position) {
-      status.innerText = "Недостатньо BTC у портфелі.";
-      return;
+    if (data.error || !data.currentPrice) {
+      throw new Error(data.error || "Немає ціни BTC");
     }
 
-    position -= amount;
-    balance += amount;
+    const price = Number(data.currentPrice);
+
+    let position = Number(
+      localStorage.getItem("aiTraderPosition") || 0
+    );
+
+      balance=Number(
+        localStorage.getItem("aiTraderBalance")
+      );
+
+    if (!Number.isFinite(balance)) balance = 500;
+
+    let costBasis = Number(
+      localStorage.getItem("aiTraderCostBasis") || 0
+    );
+
+    const btcAmount = amount / price;
+
+    if (type === "BUY") {
+      if (amount > balance) {
+        status.innerText = "Недостатньо коштів на балансі.";
+        return;
+      }
+
+      balance -= amount;
+      position += btcAmount;
+      costBasis += amount;
+
+    } else if (type === "SELL") {
+      if (btcAmount > position) {
+        status.innerText = "Недостатньо BTC у портфелі.";
+        return;
+      }
+
+      const averageCost = position > 0
+        ? costBasis / position
+        : 0;
+
+      position -= btcAmount;
+      costBasis -= btcAmount * averageCost;
+      balance += amount;
+    }
+
+    localStorage.setItem("aiTraderBalance", balance);
+    localStorage.setItem("aiTraderPosition", position);
+    localStorage.setItem("aiTraderCostBasis", costBasis);
+
+    updateBalance();
+
+    document.getElementById("btcAmount").innerText =
+      position.toFixed(8);
+
+    document.getElementById("averagePrice").innerText =
+      position > 0 ? (costBasis / position).toFixed(2) : "0.00";
+
+    document.getElementById("btcValue").innerText =
+      (position * price).toFixed(2);
+
+    document.getElementById("profitLoss").innerText =
+      (position * price - costBasis).toFixed(2);
+
+    const action = type === "BUY" ? "Купівля" : "Продаж";
+    const time = new Date().toLocaleString("uk-UA");
+
+    const history = JSON.parse(
+      localStorage.getItem("aiTraderHistory") || "[]"
+    );
+
+    history.unshift({
+      time: time,
+      action: action,
+      amount: amount.toFixed(2)
+    });
+
+    localStorage.setItem(
+      "aiTraderHistory",
+      JSON.stringify(history)
+    );
+
+    trades.innerHTML = history.map(item =>
+      <p>${item.time} — ${item.action}: $${item.amount}</p>
+    ).join("");
+
+    status.innerText =
+      action + " на $" + amount.toFixed(2) +
+      " виконано в DEMO за ціною $" + price.toFixed(2);
+
+  } catch (error) {
+    status.innerText = "Помилка угоди: " + error.message;
   }
-
-  localStorage.setItem("aiTraderPosition", position);
-  updateBalance();
-
-  const action = type === "BUY" ? "Купівля" : "Продаж";
-  const time = new Date().toLocaleString("uk-UA");
-
-  const history = JSON.parse(
-    localStorage.getItem("aiTraderHistory") || "[]"
-  );
-
-  history.unshift({
-    action: action,
-    amount: amount.toFixed(2),
-    time: time
-  });
-
-  localStorage.setItem(
-    "aiTraderHistory",
-    JSON.stringify(history)
-  );
-
-  trades.innerHTML = history.map(item =>
-    `<p>${item.time} — ${item.action}: $${item.amount}</p>`
-  ).join("");
-
-  status.innerText =
-    action + " на $" + amount.toFixed(2) +
-    " виконано в DEMO.";
 }
 updateBalance();
   const savedHistory = JSON.parse(
