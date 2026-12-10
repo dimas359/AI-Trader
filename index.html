@@ -184,7 +184,7 @@ function openTrade(type) {
   );
 
   trades.innerHTML = history.map(item =>
-    <p>${item.time} — ${item.action}: $${item.amount}</p>
+    `<p>${item.time} — ${item.action}: $${item.amount}</p>`
   ).join("");
 
   status.innerText =
@@ -198,7 +198,7 @@ updateBalance();
 
 document.getElementById("trades").innerHTML =
   savedHistory.map(item =>
-    <p>${item.time} — ${item.action}: $${item.amount}</p>
+    `<p>${item.time} — ${item.action}: $${item.amount}</p>`
   ).join("");
 </script>
 </body>
