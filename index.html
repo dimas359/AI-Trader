@@ -29,7 +29,8 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#2778ed;co
 
 <div class="card">
   <p>Навчальний баланс</p>
-  <div class="price">$500.00</div>
+  <div class="price"
+    id="balance">$500.00</div>
   <p class="small">Віртуальні кошти</p>
 </div>
 
@@ -81,6 +82,21 @@ async function analyze() {
     result.innerText = "Помилка отримання даних: " + error.message;
   }
 }
+  // Віртуальний баланс AI Trader
+let balance = Number(localStorage.getItem("aiTraderBalance"));
+
+if (!Number.isFinite(balance) || balance < 0) {
+  balance = 500;
+}
+
+function updateBalance() {
+  document.getElementById("balance").innerText =
+    "$" + balance.toFixed(2);
+
+  localStorage.setItem("aiTraderBalance", balance);
+}
+
+updateBalance(); 
 </script>
 </body>
 </html>
