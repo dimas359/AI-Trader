@@ -56,12 +56,11 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#2778ed;co
 <script>
 async function analyze() {
   const result = document.getElementById("analysis");
-
-  result.innerText = "Отримую котирування AAPL...";
+  result.innerText = "Аналізую BTCUSDT...";
 
   try {
     const response = await fetch(
-      "https://ai-trader-api.lucsijdimas598.workers.dev/quote"
+      "https://ai-trader-api.lucsijdimas598.workers.dev/candles?symbol=BTCUSDT&interval=15m&limit=250"
     );
 
     if (!response.ok) {
@@ -70,16 +69,22 @@ async function analyze() {
 
     const data = await response.json();
 
+    if (data.error) {
+      throw new Error(data.error);
+    }
+
     result.innerText =
       "Актив: " + data.symbol +
       "\nПоточна ціна: $" + data.currentPrice +
-      "\nМаксимум: $" + data.high +
-      "\nМінімум: $" + data.low +
-      "\nВідкриття: $" + data.open +
-      "\nПопереднє закриття: $" + data.previousClose +
+      "\nEMA 50: " + data.indicators.ema50 +
+      "\nEMA 200: " + data.indicators.ema200 +
+      "\nRSI 14: " + data.indicators.rsi14 +
+      "\nСигнал: " + data.signal +
+      "\nПричина: " + data.reason +
       "\nРежим: DEMO";
+
   } catch (error) {
-    result.innerText = "Помилка отримання даних: " + error.message;
+    result.innerText = "Помилка аналізу: " + error.message;
   }
 }
   // Віртуальний баланс AI Trader
