@@ -48,7 +48,28 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#2778ed;co
   <p id="analysis">Натисни кнопку, щоб отримати навчальний сигнал.</p>
   <button onclick="analyze()">Проаналізувати</button>
 </div>
+<div class="card">
+  <h3>💹 Торгова панель</h3>
+  <p>Режим: DEMO</p>
 
+  <p>Актив: BTCUSDT</p>
+
+  <label for="tradeAmount">Сума угоди ($):</label>
+  <input
+    id="tradeAmount"
+    type="number"
+    min="1"
+    step="1"
+    value="50"
+  >
+
+  <div style="display:flex; gap:10px; margin-top:15px;">
+    <button onclick="openTrade('BUY')">Купити</button>
+    <button onclick="openTrade('SELL')">Продати</button>
+  </div>
+
+  <p id="tradeStatus">Очікування угоди</p>
+</div>
 <div class="card">
   <h3>📊 Мої угоди</h3>
   <p id="trades">Поки що угод немає.</p>
@@ -103,7 +124,51 @@ function updateBalance() {
 
   localStorage.setItem("aiTraderBalance", balance);
 }
+function openTrade(type) {
+  const amount = Number(
+    document.getElementById("tradeAmount").value
+  );
 
+  const status = document.getElementById("tradeStatus");
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    status.innerText = "Введи правильну суму угоди.";
+    return;
+  }
+
+  let position = Number(
+    localStorage.getItem("aiTraderPosition") || 0
+  );
+
+  if (type === "BUY") {
+    if (amount > balance) {
+      status.innerText = "Недостатньо коштів на балансі.";
+      return;
+    }
+
+    balance -= amount;
+    position += amount;
+  }
+
+  if (type === "SELL") {
+    if (amount > position) {
+      status.innerText = "Недостатньо BTC у портфелі.";
+      return;
+    }
+
+    position -= amount;
+    balance += amount;
+  }
+
+  localStorage.setItem("aiTraderPosition", position);
+
+  updateBalance();
+
+  status.innerText =
+    (type === "BUY" ? "Купівля" : "Продаж") +
+    " на $" + amount.toFixed(2) +
+    " виконано в DEMO.";
+}
 updateBalance(); 
 </script>
 </body>
