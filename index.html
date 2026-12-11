@@ -126,8 +126,8 @@ async function analyze() {
       getAnalysis("4h")
     ]);
 function format(data, name) {
-  return`<div class="timeframe-box">
-    <div class="timeframe-title">${name}</div>
+  return`<div>
+    <div class="timeframe-box timeframe-title">${name}</div>
     <p>Ціна: $${Number(data.currentPrice).toFixed(2)}</p>
     <p>EMA 50: ${data.indicators.ema50}</p>
     <p>EMA 200: ${data.indicators.ema200}</p>
