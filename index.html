@@ -106,7 +106,7 @@ async function analyze() {
   async function getAnalysis(interval) {
     const response = await fetch(
       "https://ai-trader-api.lucsijdimas598.workers.dev/candles?symbol=BTCUSDT&interval=" +
-      interval + "&limit=250"
+      interval + "&limit=1000"
     );
 
     if (!response.ok) {
