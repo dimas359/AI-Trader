@@ -146,6 +146,12 @@ result.innerHTML =
   }
   }
 function updateBalance() {
+  balance = Number(balance);
+
+  if (!Number.isFinite(balance)) {
+    balance = 500;
+  }
+
   document.getElementById("balance").innerText =
     "$" + balance.toFixed(2);
 
