@@ -121,17 +121,15 @@ async function analyze() {
       getAnalysis("4h")
     ]);
 function format(data, name) {
-  return ` 
-    <div class="timeframe-box">
-      <div class="timeframe-title">${name}</div>
-      <p>Ціна: $${Number(data.currentPrice).toFixed(2)}</p>
-      <p>EMA 50: ${data.indicators.ema50}</p>
-      <p>EMA 200: ${data.indicators.ema200}</p>
-      <p>RSI 14: ${data.indicators.rsi14}</p>
-      <p>Сигнал: ${data.signal}</p>
-      <p>Причина: ${data.reason}</p>
-    </div>
-  `;
+  return`<div class="timeframe-box">
+    <div class="timeframe-title">${name}</div>
+    <p>Ціна: $${Number(data.currentPrice).toFixed(2)}</p>
+    <p>EMA 50: ${data.indicators.ema50}</p>
+    <p>EMA 200: ${data.indicators.ema200}</p>
+    <p>RSI 14: ${data.indicators.rsi14}</p>
+    <p>Сигнал: ${data.signal}</p>
+    <p>Причина: ${data.reason}</p>
+  </div>`;
 }
 result.innerHTML =
   format(h4, "4H — ОСНОВНИЙ ТРЕНД") +
