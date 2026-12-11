@@ -270,9 +270,10 @@ updateBalance();
 );
 
 document.getElementById("trades").innerHTML =
-  savedHistory.map(item =>
-    `<p>${item.time} — ${item.action}: $${item.amount}</p>`
-  ).join("");
+  savedHistory.map(function(item) {return"<p>" + 
+    item.time + " — " + item.action + ":$" + 
+    item.amount + "</p>";
+    }).join("");
 </script>
 </body>
 </html>
