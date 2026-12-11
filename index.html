@@ -136,7 +136,10 @@ result.innerHTML =
   format(h1, "1H — ПІДТВЕРДЖЕННЯ") +
   format(m15, "15M — ТОЧКА ВХОДУ") +
   "<p>Режим: DEMO</p>";
-
+  }catch (error) {
+    result.innerText = "Помилкка аналізу" + error.message;
+  }
+  }
 function updateBalance() {
   document.getElementById("balance").innerText =
     "$" + balance.toFixed(2);
