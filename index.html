@@ -15,6 +15,18 @@ p{color:#9ba8bb}
 .red{color:#ff6475}
 button{width:100%;padding:15px;border:0;border-radius:12px;background:#2778ed;color:white;font-size:17px;margin-top:10px}
 .small{font-size:13px;color:#9ba8bb}
+  .timeframe-box{
+  border:1px solid #D6A84B;
+  border-radius:12px;
+  padding:12px;
+  margin:12px 0;
+  background:#151d2b;
+}
+.timeframe-title{
+  font-size:18px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
 </style>
 </head>
 <body>
@@ -110,33 +122,24 @@ async function analyze() {
     ]);
 
     function format(data, name) {
-      return name +
-        "\nЦіна: $" + Number(data.currentPrice).toFixed(2) +
-        "\nEMA 50: " + data.indicators.ema50 +
-        "\nEMA 200: " + data.indicators.ema200 +
-        "\nRSI 14: " + data.indicators.rsi14 +
-        "\nСигнал: " + data.signal +
-        "\nПричина: " + data.reason;
-    }
-
-    result.innerText =
-      format(h4, "=== 4H — ОСНОВНИЙ ТРЕНД ===") +
-      "\n\n" +
-      format(h1, "=== 1H — ПІДТВЕРДЖЕННЯ ===") +
-      "\n\n" +
-      format(m15, "=== 15M — ТОЧКА ВХОДУ ===") +
-      "\n\nРежим: DEMO";
-
-  } catch (error) {
-    result.innerText = "Помилка аналізу: " + error.message;
-  }
+  return 
+    <div class="timeframe-box">
+      <div class="timeframe-title">${name}</div>
+      <p>Ціна: $${Number(data.currentPrice).toFixed(2)}</p>
+      <p>EMA 50: ${data.indicators.ema50}</p>
+      <p>EMA 200: ${data.indicators.ema200}</p>
+      <p>RSI 14: ${data.indicators.rsi14}</p>
+      <p>Сигнал: ${data.signal}</p>
+      <p>Причина: ${data.reason}</p>
+    </div>
+  ;
 }
-  // Віртуальний баланс AI Trader
-let balance = Number(localStorage.getItem("aiTraderBalance"));
 
-if (!Number.isFinite(balance) || balance <= 0) {
-  balance = 500;
-}
+result.innerHTML =
+  format(h4, "4H — ОСНОВНИЙ ТРЕНД") +
+  format(h1, "1H — ПІДТВЕРДЖЕННЯ") +
+  format(m15, "15M — ТОЧКА ВХОДУ") +
+  "<p>Режим: DEMO</p>";
 
 function updateBalance() {
   document.getElementById("balance").innerText =
