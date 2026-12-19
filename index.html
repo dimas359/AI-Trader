@@ -274,6 +274,31 @@ async function openTrade(type) {
       action + " на $" + amount.toFixed(2) +
       " виконано в DEMO за ціною $" + price.toFixed(2);
 
+    const saveResponse = await fetch(
+  "https://ai-trader-api.lucsijdimas598.workers.dev/demo-trade",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      symbol: "BTCUSDT",
+      side: type,
+      price: price,
+      quantity: btcAmount
+    })
+  }
+);
+
+if (!saveResponse.ok) {
+  throw new Error("Не удалось сохранить сделку на сервере");
+}
+
+const saveData = await saveResponse.json();
+
+if (saveData.status !== "SAVED") {
+  throw new Error("Сервер не подтвердил сохранение сделки");
+}
   } catch (error) {
     status.innerText = "Помилка угоди: " + error.message;
   }
