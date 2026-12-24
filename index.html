@@ -328,15 +328,37 @@ updateBalance();
 }
 
 restorePortfolio();
-  const savedHistory = JSON.parse(
-  localStorage.getItem("aiTraderHistory") || "[]"
-);
+  async function loadDemoTrades() {
+  const tradesElement = document.getElementById("trades");
 
-document.getElementById("trades").innerHTML =
-  savedHistory.map(function(item) {return"<p>" + 
-    item.time + " — " + item.action + ":$" + 
-    item.amount + "</p>";
+  try {
+    const response = await fetch(
+      "https://ai-trader-api.lucsijdimas598.workers.dev/demo-trades"
+    );
+
+    if (!response.ok) {
+      throw new Error("Не удалось загрузить историю");
+    }
+
+    const data = await response.json();
+
+    if (data.status !== "OK" || !Array.isArray(data.trades)) {
+      throw new Error("Некорректный ответ сервера");
+    }
+
+    tradesElement.innerHTML = data.trades.map(item => {
+      const action = item.side === "BUY" ? "Покупка" : "Продажа";
+      const amount = (Number(item.price) * Number(item.quantity)).toFixed(2);
+
+      return <p>${item.created_at} — ${action}: $${amount}</p>;
     }).join("");
+
+  } catch (error) {
+    tradesElement.innerText = "Ошибка загрузки истории: " + error.message;
+  }
+}
+
+loadDemoTrades();}).join("");
 </script>
 </body>
 </html>
