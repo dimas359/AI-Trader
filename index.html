@@ -350,7 +350,7 @@ restorePortfolio();
       const action = item.side === "BUY" ? "Покупка" : "Продажа";
       const amount = (Number(item.price) * Number(item.quantity)).toFixed(2);
 
-      return <p>${item.created_at} — ${action}: $${amount}</p>;
+      return `<p>${item.created_at} — ${action}: $${amount}</p>`;
     }).join("");
 
   } catch (error) {
